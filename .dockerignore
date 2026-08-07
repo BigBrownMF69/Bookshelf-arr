@@ -1,0 +1,11 @@
+.git
+.next
+node_modules
+work
+outputs
+data
+.DS_Store
+*.log
+.env
+.env.*
+

@@ -1,0 +1,49 @@
+name: shelfsignal
+
+services:
+  shelfsignal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: shelfsignal:local
+    container_name: shelfsignal
+    restart: unless-stopped
+    ports:
+      - "7373:7373"
+    environment:
+      TZ: ${TZ:-America/New_York}
+      APP_USERNAME: ${APP_USERNAME:-admin}
+      APP_PASSWORD: ${APP_PASSWORD:?Set a strong APP_PASSWORD in .env before starting Bookshelf-arr}
+      APP_SECRET: ${APP_SECRET:?Set a long random APP_SECRET in .env before starting Bookshelf-arr}
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      - ${SHELFSIGNAL_CONFIG:-./data/config}:/config
+      - ${DOWNLOADS_PATH:-./data/downloads}:/downloads
+      - ${AUDIOBOOKS_PATH:-./data/audiobooks}:/audiobooks
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  main: shelfsignal
+  author: Bookshelf-arr
+  category: Media
+  description:
+    en_us: Search audiobook sources, score release quality, download through qBittorrent or debrid, and accept confirmed Discord requests.
+  developer: Bookshelf-arr
+  index: /
+  port_map: "7373"
+  scheme: http
+  store_app_id: shelfsignal
+  tagline:
+    en_us: Find the right audiobook. File it beautifully.
+  title:
+    en_us: Bookshelf-arr
